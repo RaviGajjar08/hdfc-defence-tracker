@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HDFC Defence Fund | NAV &amp; SIP Tracker</title>
+<style>/*CSS*/</style>
+<header><div class="brand"><svg class="logo" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 1 46 9V24Q46 41 24 51Q2 41 2 24V9Z" fill="#12364d"/><path d="M11 28 24 18 37 28M11 36 24 26 37 36" fill="none" stroke="#77e7c7" stroke-width="4"/></svg><div><h1>HDFC Defence Fund</h1><small>REGULAR GROWTH　 /　 151751</small></div></div><button id="theme" aria-label="Dark mode">☾ Dark</button><button id="refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4v6h-6M21 10a9 9 0 1 0 0 5"/></svg>Refresh</button></header>
+<div class="flex" style="margin-bottom:12px"><div><b class="tag" id="mode">Auto</b> <small>Stock prices &amp; impact · IST</small></div><button class="muted" id="toggle">Pause auto</button></div>
+<main class="top"><section class="hero"><div class="grid"><div><small>Published NAV</small><div class="big" id="latest">—</div><small id="navnote"></small></div><div><small>Estimated NAV</small><span class="num" id="estimate">—</span><span id="pct"></span></div></div>
+<div id="history" hidden>
+<div class="flex"><b>Published NAV history</b><b id="range"></b></div>
+<div class="periods"><button id="span1D">1D</button><button id="span1W">1W</button><button id="span1M">1M</button><button id="span3M">3M</button><button id="span6M">6M</button><button id="span1Y">1Y</button><button id="spanAll">All</button></div>
+<div class="flex"><strong id="readout"></strong><small id="extremes"></small></div>
+<div id="plot"><svg id="chart" viewBox="0 0 500 100" preserveAspectRatio="none" role="img" aria-label="Published NAV history"></svg><div id="cursor"><i id="dot"></i></div></div>
+<input id="scrub" aria-label="Select a published NAV date" type="range" min="0" step="1">
+<div class="flex"><small id="fromDate"></small><small id="toDate"></small></div></div>
+<div class="track"><div id="bar"></div></div><small id="coverage"></small><div id="msg"></div></div></section>
+<section class="sip"><div class="flex"><h2>My investment</h2><span class="tag">₹500 SIP · 20th</span></div>
+<div class="grid"><div><small>Total invested</small><b class="num" id="cost">₹500</b></div><div><small>Total units</small><b class="num" id="units">Pending</b></div></div>
+<div class="sipStatus"><b id="sipNext"></b><small id="sipInfo"></small></div>
+<details class="ledger"><summary>Instalments &amp; unit corrections</summary>
+<small>First allotment · 17 Dec 2026 at ₹31.59. Future payments are assumed successful. Estimates use the first published NAV on or after the 20th and 0.005% stamp duty. Actual allotment depends on when funds arrive. No Kotak Neo sync.</small>
+<div id="sipLedger"></div>
+<small>Enter units for one instalment from Kotak Neo. Use 0 to skip or clear to restore the original units or estimate. Saved in this browser.</small>
+<div class="grid"><label>Instalment<select id="sipMonth"></select></label><label>Allotted units<input id="actualUnits" type="number" min="0" step="any" placeholder="Auto"></label></div>
+<button id="saveUnits">Save units</button> <small id="savedSip" role="status"></small></details><hr>
+<div class="grid metrics"><div><small>Current value</small><span class="num" id="value">—</span></div><div><small>Total gain / loss</small><span class="num" id="profit">—</span></div><div><small>Daily gain / loss</small><span class="num" id="dailyGain">—</span><small id="dailyPct"></small></div></div><small id="basis"></small><small id="dailyBasis"></small></section></main>
+<section class="perf">
+<div class="flex"><h2>Investment growth</h2><span class="tag" id="growthAsOf"></span></div>
+<div class="growthBox"><div>
+<div class="flex growthKey"><b id="investLine"></b><b id="valueLine"></b></div>
+<svg id="growthPlot" viewBox="0 0 480 155" role="img" aria-label="Cumulative investments and holding value in rupees"></svg>
+<input id="growthSlider" type="range" min="0" step="1" aria-label="Investment history date">
+<div class="flex"><small id="growthStart"></small><small id="growthEnd"></small></div>
+</div><aside><small id="returnLabel">Absolute return</small><strong id="xirr">—</strong><small id="xirrNote"></small></aside></div>
+<small>Based on published NAVs and the recorded first allotment date. Later dates are estimated. Pending purchases count toward invested cash only. Skipped payments are excluded.</small>
+<hr>
+<div class="flex"><h2>SIP transaction history</h2><small id="txSummary"></small></div>
+<div id="transactions"></div>
+<small>Gain / loss compares each payment with its value at the published NAV above. Units can be corrected under My investment.</small>
+</section>
+<section id="dayPanel">
+<div class="flex"><h2>Daily profit &amp; loss calendar</h2>
+<div class="dayNav"><button id="prevPL" aria-label="Previous month">‹</button><select id="plMonth" aria-label="Profit and loss month"></select><button id="nextPL" aria-label="Next month">›</button></div></div>
+<div class="flex daySummary"><div class="dayNav"><button id="plCash" aria-pressed="true">My SIP ₹</button><button id="plRate" aria-pressed="false">Fund %</button></div><strong id="plTotal"></strong></div>
+<div id="plGrid"></div>
+<div class="dayLegend"><span><i class="weekend"></i>Weekend</span><span><i class="holiday"></i>NSE holiday</span><span><i></i>No result / flat</span></div>
+<div id="plDetail" aria-live="polite"></div>
+<small id="plNote"></small>
+</section>
+<div class="perfPair">
+<section class="perf">
+<div class="flex"><h2>Monthly returns</h2><select id="calYear" aria-label="Calendar year"></select></div>
+<small>Regular Growth · change from previous month-end</small>
+<div id="months"></div><small id="calNote"></small>
+</section>
+<section class="perf">
+<div class="flex"><h2>Fund vs benchmark</h2><a href="https://files.hdfcfund.com/s3fs-public/2026-12/HDFC%20MF%20Factsheet%20-%2030th%20November%202026.pdf?VersionId=_mVjpVHsBOiJstcOHYZp9tzhdzrVDbEn#page=29" target="_blank" rel="noopener">30 Nov 2026 ↗</a></div>
+<small>HDFC factsheet · Regular Growth</small>
+<div class="compareSwitch" role="group" aria-label="Investment type"><button id="benchLump">Lump sum</button><button id="benchSip">Monthly SIP</button></div>
+<small id="benchBasis"></small>
+<div class="growthKey"><b>HDFC Defence</b> &nbsp; <b>Nifty India Defence TRI</b></div>
+<div id="benchBars" aria-live="polite"></div>
+<small>Inception · 2 Jun 2023. Gaps in percentage points (pp).</small>
+</section></div>
+
+<section id="accuracy">
+<div class="flex"><h2>Estimated vs published NAV</h2><span class="tag" id="metric"></span></div>
+<small>Saved after 3:30 pm IST while the page is open, with full quote coverage. Each estimate is compared with the NAV for the same date. Stored in this browser.</small>
+<div class="cmp"><small>Session / weights</small><small>Estimate</small><small>Published</small><small>Error</small></div>
+<div id="savedRows"></div><p id="emptyHistory"></p><small id="storageWarning"></small>
+<div id="backPanel" hidden><h3>Reconstructed from NSE closing prices</h3><small>Up to five recent sessions using the listed portfolio date. These are retrospective estimates and are excluded from the error average.</small><div id="backRows"></div></div>
+<small>Error = estimate minus published NAV. Percentage error uses published NAV as the base.</small>
+</section>
+<section class="extra">
+<div class="flex"><h2>Exit load &amp; tax estimator</h2><span class="tag">Full redemption · estimate</span></div>
+<small id="redeemDate"></small>
+<div id="netExit"></div>
+<div class="flex"><label for="allowance">Unused annual equity LTCG exemption (₹)</label><input type="number" id="allowance" min="0" max="125000" value="125000"></div>
+<details><summary>How this estimate works</summary>
+<p>Uses scheduled ₹500 payments and the recorded first allotment date. Later dates are estimated. Skipped and pending allotments are excluded. An exit load of 1% applies through each lot’s first anniversary. Estimated STT is 0.001% of redemption proceeds.</p>
+<p>For a resident individual, we assume 20% on short-term gains and 12.5% on gains after 12 months above your remaining ₹1,25,000 annual exemption, plus 4% cess. Assumes the basic exemption is used. Excludes surcharge, rebates and other gains or losses. Tax is a separate provision and may differ from tax payable.</p>
+<a href="https://www.hdfcfund.com/explore/mutual-funds/hdfc-defence-fund/direct" target="_blank" rel="noopener">HDFC exit terms ↗</a> · <a href="https://portal.amfiindia.com/spages/14344.pdf#page=53" target="_blank" rel="noopener">Tax reference ↗</a></details>
+</section>
+<div class="perfPair">
+<section class="extra"><h2>Sector allocation</h2><small id="sectorStamp"></small>
+<div id="donut" role="img"><div><b id="equitySum"></b><small>Equity</small></div></div>
+<div id="sectorList"></div><small>HDFC industry classifications as a share of total NAV. Other assets include cash and net receivables.</small></section>
+<section class="extra"><div class="flex"><h2>Portfolio changes</h2><select id="changeFilter" aria-label="Share count change"><option value="all">All stocks</option><option value="more">More shares</option><option value="less">Fewer shares</option><option value="new">Added</option><option value="gone">Exited</option></select></div>
+<small id="changeStamp"></small><div class="shareSummary"><div><small>Total shares held by fund</small><strong id="totalShares"></strong></div><small id="shareScope"></small></div><div id="changeStats"></div><div id="changes"></div>
+<small>Shares are the change in disclosed quantity. Corporate actions can affect quantities. Weight changes are in percentage points.</small></section></div>
+<section class="extra"><div class="flex"><h2>Best &amp; worst performers</h2><select id="rankSpan" aria-label="Stock return period"><option value="1">Daily</option><option value="7">Weekly</option><option value="30">Monthly · 30 days</option></select></div>
+<small id="rankStamp"></small><div class="grid"><div><h3>Best</h3><div id="bestStocks"></div></div><div><h3>Worst</h3><div id="worstStocks"></div></div></div>
+<small>Stock price returns before dividends, without adjustments for corporate actions. Weekly and monthly use the nearest available NSE close on or before the target date.</small></section>
+
+<section id="drivers">
+<div class="flex"><h2>Top NAV contributors</h2><small id="contribStatus"></small></div>
+<small>Estimated daily impact on fund return. Select a stock to view its heatmap details.</small>
+<div class="grid"><div><h3 class="pos">↑ Top positive</h3><div id="positive"></div></div><div><h3 class="neg">↓ Top negative</h3><div id="negative"></div></div></div>
+</section>
+<section class="heat">
+<div class="flex"><h2>Portfolio heatmap</h2><select id="heatMode" aria-label="Heatmap metric"><option value="change">Daily change</option><option value="impact">NAV impact</option><option value="rupees">Price change (₹)</option><option value="personal">Your impact (₹)</option></select></div>
+<small id="heatStatus"></small>
+<div id="tiles" role="group" aria-label="Choose a holding"></div>
+<div class="heatKey"><span><i style="background:#098665"></i>Gain</span><span><i style="background:#cc4152"></i>Loss</span><span><i style="background:#bdcbd6"></i>Flat</span><span><i style="background:#e9eef3"></i>No data</span></div>
+<div id="heatDetail"><div><b id="heatName"></b><small id="heatTime"></small></div><div><small>Price</small><b id="heatPrice"></b></div><div><small>Prev. close</small><b id="heatClose"></b></div><div><small>Price change</small><b id="heatRupees"></b></div><div><small>Weight</small><b id="heatWeight"></b></div><div><small>Daily change</small><b id="heatChange"></b></div><div><small>NAV impact</small><b id="heatImpact"></b></div><div><small>Your impact</small><b id="heatCash"></b></div></div>
+<small>Price change compares one share with its previous close. Your impact estimates the stock’s contribution to your daily gain or loss using your units. Larger tiles indicate higher weights, with a minimum size for readability. Darker colours show larger moves.</small>
+</section>
+<section class="risk"><div class="flex"><h2>Riskometer</h2><small>As of 30 Nov 2026</small></div><div class="grid"><article><small>Scheme</small><h3>HDFC Defence Fund</h3><svg role="img" aria-label="Scheme risk, very high, level six of six" viewBox="0 0 200 114"><path d="M20.01 98.60 A80 80 0 0 1 30.03 61.22" stroke="#168453" stroke-width="20" fill="none"/><path d="M31.43 58.80 A80 80 0 0 1 58.80 31.43" stroke="#80b546" stroke-width="20" fill="none"/><path d="M61.22 30.03 A80 80 0 0 1 98.60 20.01" stroke="#e1ce37" stroke-width="20" fill="none"/><path d="M101.40 20.01 A80 80 0 0 1 138.78 30.03" stroke="#efa537" stroke-width="20" fill="none"/><path d="M141.20 31.43 A80 80 0 0 1 168.57 58.80" stroke="#ec742c" stroke-width="20" fill="none"/><path d="M169.97 61.22 A80 80 0 0 1 179.99 98.60" stroke="#c83641" stroke-width="20" fill="none"/><path d="M98 94 L181.14 78.26 L102 106Z" fill="#172e44"/><circle cx="100" cy="100" r="9" fill="#172e44"/><circle cx="100" cy="100" r="3" fill="white"/></svg><strong>Very High</strong></article><article><small>Benchmark</small><h3>NIFTY India Defence Index TRI</h3><svg role="img" aria-label="Benchmark risk, very high, level six of six" viewBox="0 0 200 114"><path d="M20.01 98.60 A80 80 0 0 1 30.03 61.22" stroke="#168453" stroke-width="20" fill="none"/><path d="M31.43 58.80 A80 80 0 0 1 58.80 31.43" stroke="#80b546" stroke-width="20" fill="none"/><path d="M61.22 30.03 A80 80 0 0 1 98.60 20.01" stroke="#e1ce37" stroke-width="20" fill="none"/><path d="M101.40 20.01 A80 80 0 0 1 138.78 30.03" stroke="#efa537" stroke-width="20" fill="none"/><path d="M141.20 31.43 A80 80 0 0 1 168.57 58.80" stroke="#ec742c" stroke-width="20" fill="none"/><path d="M169.97 61.22 A80 80 0 0 1 179.99 98.60" stroke="#c83641" stroke-width="20" fill="none"/><path d="M98 94 L181.14 78.26 L102 106Z" fill="#172e44"/><circle cx="100" cy="100" r="9" fill="#172e44"/><circle cx="100" cy="100" r="3" fill="white"/></svg><strong>Very High</strong></article></div><div class="legend"><span><i style="background:#168453"></i>Low</span><span><i style="background:#80b546"></i>Low to moderate</span><span><i style="background:#e1ce37"></i>Moderate</span><span><i style="background:#efa537"></i>Moderately high</span><span><i style="background:#ec742c"></i>High</span><span><i style="background:#c83641"></i>Very high</span></div><small>Risk levels can change. <a href="https://files.hdfcfund.com/s3fs-public/2026-12/HDFC%20MF%20Factsheet%20-%2030th%20November%202026.pdf?VersionId=_mVjpVHsBOiJstcOHYZp9tzhdzrVDbEn#page=29" target="_blank" rel="noopener">HDFC factsheet · page 29 ↗</a></small></section>
+<section class="syncBox"><div class="flex"><h2>Monthly holdings</h2><button class="muted" id="checkNow">Check now</button></div>
+<p id="sync">Checking HDFC disclosures…</p><small>Checks <a href="https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio">HDFC monthly reports</a> on opening and every 6 hours while active. Only complete, matched equity lists replace the saved weights.</small></section>
+<section class="list"><div class="flex"><div><h2>Fund holdings</h2><small id="weights">27 stocks · 97.41% equity · Weights as of 30 Nov 2026</small></div><input type="search" id="search" aria-label="Find a stock" placeholder="Search name or symbol"><button class="muted" id="sort">Sort by impact</button></div>
+<div id="state" class="sub" aria-live="polite"></div>
+<div class="filters"><button data-view="all" aria-pressed="true">All</button><button data-view="up" aria-pressed="false">↗ Gainers</button><button data-view="down" aria-pressed="false">↘ Losers</button><small id="found"></small></div>
+<div class="row head"><b>Company</b><b>Share price</b><b>Weight</b><b>Day change</b><b>NAV impact</b></div><div id="rows"></div><div id="empty" hidden>No matching stocks</div></section>
+<section id="daily">
+<div class="flex"><h2>Daily profit &amp; loss</h2><small id="dailyDate"></small></div>
+<div class="splitbar" aria-hidden="true"><span id="upbar"></span><span id="downbar"></span><span id="flatbar"></span></div>
+<small id="counts"></small>
+<div class="totals"><small>Group</small><small>Stocks</small><small>NAV impact</small><small>Your impact</small></div>
+<div class="totals pos"><b>↑ Gainers</b><b id="upCount"></b><span id="upPct"></span><span id="upCash"></span></div>
+<div class="totals neg"><b>↓ Losers</b><b id="downCount"></b><span id="downPct"></span><span id="downCash"></span></div>
+<div class="totals"><b>Net total</b><b id="moving"></b><span id="netPct"></span><span id="netCash"></span></div>
+<small id="dailyNote"></small>
+</section>
+<footer><small>Prices are checked every 15 seconds while this page is visible during regular NSE hours, and every 15 minutes otherwise. Times are in IST. Delayed quotes show the minute of the price bar. Earlier dates are shown for reference and excluded from the selected session’s impact. Quotes may be delayed. Sources · Yahoo Finance (NSE), Groww, TradingView (delayed), NSE daily reports, <a href="https://api.mfapi.in/mf/151751">MFAPI</a> and <a href="https://www.hdfcfund.com/explore/mutual-funds/hdfc-defence-fund/regular">HDFC</a>. Estimates only. No Kotak account connection. Company marks from TradingView and company websites.</small></footer>
+<script>/*JS*/</script></html>
